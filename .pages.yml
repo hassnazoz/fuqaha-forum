@@ -4,7 +4,7 @@ media:
 
 content:
   - name: articles
-    label: الأبحاث والمقالات
+    label: الأبحاث والمقالات والتدوينات
     type: collection
     path: src/content/articles
     filename: "{year}-{month}-{day}-{primary}.md"
@@ -33,6 +33,7 @@ content:
             - أبحاث
             - قرارات
             - مقالات
+            - تدوينة
       - name: featured
         label: عرض في السلايدر الرئيسي؟
         type: boolean
@@ -67,6 +68,9 @@ content:
       - name: downloadUrl
         label: رابط التحميل (PDF أو Google Drive)
         type: string
+      - name: body
+        label: نبذة عن الإصدار (اختياري)
+        type: rich-text
 
   - name: videos
     label: المرئيات
