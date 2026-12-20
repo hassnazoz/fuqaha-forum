@@ -4,7 +4,9 @@ import { getCollection } from 'astro:content';
 const allArticles = (await getCollection('articles')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
+
 const sidebarArticles = allArticles.filter((p) => p.data.category === 'مقالات').slice(0, 4);
+const tadwinaPosts = allArticles.filter((p) => p.data.category === 'تدوينة').slice(0, 5);
 
 const releases = (await getCollection('releases'))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
@@ -19,29 +21,61 @@ const formatDate = (d: Date) => d.toISOString().split('T')[0];
 
 <aside class="sidebar-column">
 
-  <!-- 1. المقالات (الأعلى يساراً) -->
+  <!-- 1. المقالات (مع اسم الكاتب والصور كاملة بدون قص) -->
   <div class="sidebar-widget">
     <div class="widget-header">
       <h3 class="widget-title">المقالات</h3>
     </div>
     <div class="widget-grid">
+      {sidebarArticles.length === 0 && (
+        <p style="grid-column: 1/-1; font-size: 13px; color: #666;">لا توجد مقالات مضافة بعد.</p>
+      )}
       {sidebarArticles.map((post) => (
         <div class="book-card">
           <a href={`/articles/${post.slug}`}>
-            <div class="book-cover" style="aspect-ratio: 4 / 3;">
+            <div class="book-cover">
               <img src={post.data.image || '/images/logo.png'} alt={post.data.title} />
             </div>
           </a>
           <h4 class="book-title">
             <a href={`/articles/${post.slug}`}>{post.data.title}</a>
           </h4>
+          <div class="book-author">{post.data.author}</div>
           <span class="book-date">{formatDate(post.data.date)}</span>
         </div>
       ))}
     </div>
   </div>
 
-  <!-- 2. إصدارات المنتدى (تحت المقالات مباشرة) -->
+  <!-- 2. تدوينة (أخبار عمودية بين المقالات والإصدارات) -->
+  <div class="sidebar-widget" id="tadwina">
+    <div class="widget-header">
+      <h3 class="widget-title">تدوينة</h3>
+    </div>
+    <div class="tadwina-list">
+      {tadwinaPosts.length === 0 && (
+        <p style="font-size: 13px; color: #666;">لا توجد تدوينات أو أخبار مضافة بعد.</p>
+      )}
+      {tadwinaPosts.map((post) => (
+        <article class="tadwina-item">
+          <a href={`/articles/${post.slug}`} class="tadwina-thumb">
+            <img src={post.data.image || '/images/logo.png'} alt={post.data.title} />
+          </a>
+          <div class="tadwina-info">
+            <h4 class="tadwina-title">
+              <a href={`/articles/${post.slug}`}>{post.data.title}</a>
+            </h4>
+            <div class="tadwina-meta">
+              <span>{post.data.author}</span>
+              <span>• {formatDate(post.data.date)}</span>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <!-- 3. إصدارات المنتدى (تفتح صفحة الإصدار للمشاركة والتحميل) -->
   <div class="sidebar-widget" id="releases">
     <div class="widget-header">
       <h3 class="widget-title">إصدارات المنتدى</h3>
@@ -49,13 +83,13 @@ const formatDate = (d: Date) => d.toISOString().split('T')[0];
     <div class="widget-grid">
       {releases.map((item) => (
         <div class="book-card">
-          <a href={item.data.downloadUrl || '#'} target="_blank">
-            <div class="book-cover">
+          <a href={`/releases/${item.slug}`}>
+            <div class="book-cover" style="aspect-ratio: 3 / 4;">
               <img src={item.data.cover || '/images/logo.png'} alt={item.data.title} />
             </div>
           </a>
           <h4 class="book-title">
-            <a href={item.data.downloadUrl || '#'} target="_blank">{item.data.title}</a>
+            <a href={`/releases/${item.slug}`}>{item.data.title}</a>
           </h4>
           <span class="book-date">{formatDate(item.data.date)}</span>
         </div>
@@ -63,7 +97,7 @@ const formatDate = (d: Date) => d.toISOString().split('T')[0];
     </div>
   </div>
 
-  <!-- 3. مرئيات -->
+  <!-- 4. مرئيات -->
   <div class="sidebar-widget" id="videos">
     <div class="widget-header">
       <h3 class="widget-title">مرئيات</h3>
