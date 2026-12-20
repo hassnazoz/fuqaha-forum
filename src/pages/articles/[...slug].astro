@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Sidebar from '../../components/Sidebar.astro';
+import ShareButtons from '../../components/ShareButtons.astro';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles');
@@ -32,6 +33,9 @@ const formattedDate = entry.data.date.toISOString().split('T')[0];
           </div>
         </div>
 
+        <!-- أزرار المشاركة في بداية المقال -->
+        <ShareButtons title={entry.data.title} />
+
         {entry.data.image && (
           <img src={entry.data.image} alt={entry.data.title} class="article-single-cover" />
         )}
@@ -39,6 +43,9 @@ const formattedDate = entry.data.date.toISOString().split('T')[0];
         <div class="article-body">
           <Content />
         </div>
+
+        <!-- أزرار المشاركة في نهاية المقال -->
+        <ShareButtons title={entry.data.title} />
 
         <!-- نظام التعليقات العربي المدمج -->
         <section class="comments-section" id="commentsBox" data-slug={entry.slug}>
