@@ -34,7 +34,7 @@ img { max-width: 100%; display: block; }
   text-align: center;
   border-bottom: 1px solid var(--border);
 }
-.header-logo { max-width: 520px; width: 100%; margin: 0 auto; mix-blend-mode: multiply; }
+.header-logo { max-width: 620px; width: 100%; margin: 0 auto; mix-blend-mode: multiply; }
 
 /* القائمة الخضراء */
 .main-nav { background: var(--green); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
@@ -69,10 +69,10 @@ img { max-width: 100%; display: block; }
 .tab-btn { font-size: 14px; font-weight: 600; color: var(--text-dark); padding-bottom: 8px; background: none; border: none; cursor: pointer; font-family: inherit; }
 .tab-btn.active, .tab-btn:hover { color: var(--gold); }
 
-/* البطاقات */
+/* البطاقات الرئيسية */
 .featured-article { display: grid; grid-template-columns: 1fr 1.1fr; gap: 20px; padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid var(--border); }
-.featured-img-wrap { position: relative; height: 220px; overflow: hidden; border-radius: 3px; background: #eee; }
-.featured-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.featured-img-wrap { position: relative; height: 220px; overflow: hidden; border-radius: 3px; background: #f8fafc; border: 1px solid var(--border); }
+.featured-img-wrap img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
 .cat-badge { position: absolute; bottom: 10px; right: 10px; background: var(--gold); color: #fff; font-size: 12px; padding: 2px 10px; border-radius: 2px; }
 .article-meta { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .article-meta .author { color: #374151; font-weight: 600; }
@@ -84,37 +84,63 @@ img { max-width: 100%; display: block; }
 
 .articles-subgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 40px; }
 .mini-article { display: flex; gap: 12px; align-items: flex-start; }
-.mini-thumb { width: 110px; height: 75px; flex-shrink: 0; border-radius: 3px; overflow: hidden; background: #eee; }
-.mini-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.mini-thumb { width: 110px; height: 75px; flex-shrink: 0; border-radius: 3px; overflow: hidden; background: #f8fafc; border: 1px solid var(--border); }
+.mini-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 2px; }
 .mini-info h4 { font-family: var(--font-display); font-size: 17px; line-height: 1.4; margin-top: 4px; }
 .mini-info h4 a:hover { color: var(--green); }
 
-/* الشريط الجانبي */
+/* الشريط الجانبي (المقالات، تدوينة، الإصدارات، المرئيات) */
 .sidebar-widget { border: 1px solid var(--border); padding: 18px; margin-bottom: 25px; background: #fff; }
 .widget-header { border-bottom: 1px solid var(--border); margin-bottom: 18px; }
 .widget-title { font-family: var(--font-display); font-size: 22px; color: var(--text-dark); padding-bottom: 8px; border-bottom: 3px solid var(--text-dark); display: inline-block; margin-bottom: -1px; }
 .widget-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
 .book-card { text-align: center; }
-.book-cover { aspect-ratio: 3 / 4; background: #f3f4f6; border: 1px solid var(--border); margin-bottom: 8px; overflow: hidden; }
-.book-cover img { width: 100%; height: 100%; object-fit: cover; }
-.book-title { font-family: var(--font-display); font-size: 16px; line-height: 1.4; margin-bottom: 4px; }
+.book-cover { aspect-ratio: 4 / 3; background: #f8fafc; border: 1px solid var(--border); margin-bottom: 8px; overflow: hidden; padding: 4px; border-radius: 3px; }
+.book-cover img { width: 100%; height: 100%; object-fit: contain; }
+.book-title { font-family: var(--font-display); font-size: 16px; line-height: 1.4; margin-bottom: 3px; }
 .book-title a:hover { color: var(--green); }
-.book-date { font-size: 11px; color: var(--text-muted); }
-.video-thumb { aspect-ratio: 16 / 10; position: relative; background: #111; margin-bottom: 8px; overflow: hidden; }
+.book-author { font-size: 12px; color: var(--green); font-weight: 600; margin-bottom: 2px; }
+.book-date { font-size: 11px; color: var(--text-muted); display: block; }
+
+/* قائمة أخبار التدوينة العمودية */
+.tadwina-list { display: flex; flex-direction: column; gap: 14px; }
+.tadwina-item { display: flex; gap: 12px; align-items: flex-start; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.tadwina-item:last-child { border-bottom: none; padding-bottom: 0; }
+.tadwina-thumb { width: 85px; height: 65px; flex-shrink: 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 3px; overflow: hidden; padding: 2px; }
+.tadwina-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.tadwina-info { flex: 1; }
+.tadwina-title { font-family: var(--font-display); font-size: 16px; line-height: 1.4; margin-bottom: 4px; }
+.tadwina-title a:hover { color: var(--green); }
+.tadwina-meta { font-size: 11px; color: var(--text-muted); display: flex; gap: 8px; flex-wrap: wrap; }
+
+.video-thumb { aspect-ratio: 16 / 10; position: relative; background: #111; margin-bottom: 8px; overflow: hidden; border-radius: 3px; }
 .video-thumb img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
 .play-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 36px; height: 36px; background: rgba(0,0,0,0.65); border: 2px solid #fff; border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; }
 
-/* صفحة المقال الداخلي والتعليقات */
+/* صفحة المقال والإصدار وأزرار المشاركة */
 .article-single { background: #fff; border: 1px solid var(--border); padding: 30px; border-radius: 4px; }
-.article-single-header { border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 22px; }
+.article-single-header { border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 20px; }
 .article-single-title { font-family: var(--font-display); font-size: 32px; line-height: 1.45; color: var(--text-dark); margin: 10px 0; }
-.article-single-cover { width: 100%; max-height: 440px; object-fit: cover; border-radius: 4px; margin-bottom: 25px; }
+.article-single-cover { width: 100%; max-height: 440px; object-fit: contain; background: #f8fafc; border: 1px solid var(--border); border-radius: 4px; margin-bottom: 25px; padding: 6px; }
 .article-body { font-size: 16.5px; line-height: 1.95; color: #2d3748; }
 .article-body h2, .article-body h3 { font-family: var(--font-display); color: var(--green-dark); margin: 24px 0 12px; }
 .article-body p { margin-bottom: 16px; text-align: justify; }
 .article-body img { margin: 20px auto; border-radius: 4px; border: 1px solid var(--border); }
 .article-body blockquote { border-right: 4px solid var(--gold); background: var(--bg-light); padding: 14px 18px; margin: 18px 0; font-style: italic; }
-.comments-section { margin-top: 40px; padding-top: 25px; border-top: 2px solid var(--border); }
+
+.share-box { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 18px 0; padding: 12px 15px; background: var(--bg-light); border: 1px solid var(--border); border-radius: 4px; }
+.share-label { font-size: 13px; font-weight: 700; color: var(--text-dark); margin-left: 6px; }
+.share-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 4px; color: #fff; font-size: 12.5px; font-weight: 600; }
+.share-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+.share-fb { background: #1877f2; }
+.share-x { background: #0f1419; }
+.share-tg { background: #0088cc; }
+.share-wa { background: #25d366; }
+
+.release-layout { display: grid; grid-template-columns: 240px 1fr; gap: 25px; align-items: start; margin-bottom: 20px; }
+.release-cover-big { width: 100%; border: 1px solid var(--border); border-radius: 4px; background: #f8fafc; padding: 6px; }
+
+.comments-section { margin-top: 35px; padding-top: 25px; border-top: 2px solid var(--border); }
 .comments-heading { font-family: var(--font-display); font-size: 24px; color: var(--green); margin-bottom: 12px; }
 
 /* الفوتر */
@@ -134,7 +160,7 @@ img { max-width: 100%; display: block; }
   .main-grid, .featured-article, .footer-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
-  .articles-subgrid { grid-template-columns: 1fr; }
+  .articles-subgrid, .release-layout { grid-template-columns: 1fr; }
   .hero-slider { height: 270px; }
   .slide-title { font-size: 21px; }
   .nav-link { padding: 10px 12px; font-size: 16px; }
