@@ -1,0 +1,71 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import ShareButtons from '../../components/ShareButtons.astro';
+
+export async function getStaticPaths() {
+  const releases = await getCollection('releases');
+  return releases.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+const formattedDate = entry.data.date.toISOString().split('T')[0];
+---
+
+<Layout title={`${entry.data.title} - إصدارات منتدى الفقهاء الليبيين`}>
+  <main class="container main-grid">
+
+    <div class="content-column">
+      <article class="article-single">
+        <div class="article-single-header">
+          <span style="background: var(--green); color:#fff; padding:3px 12px; border-radius:3px; font-size:12px;">
+            إصدارات المنتدى
+          </span>
+          <h1 class="article-single-title">{entry.data.title}</h1>
+          <div class="article-meta">
+            <span>تاريخ الإصدار: {formattedDate}</span>
+          </div>
+        </div>
+
+        <!-- أزرار المشاركة في بداية الصفحة -->
+        <ShareButtons title={entry.data.title} />
+
+        <div class="release-layout">
+          <img
+            src={entry.data.cover || '/images/logo.png'}
+            alt={entry.data.title}
+            class="release-cover-big"
+          />
+          <div>
+            <div class="article-body">
+              <Content />
+            </div>
+
+            {entry.data.downloadUrl && entry.data.downloadUrl !== '#' && (
+              <a
+                href={entry.data.downloadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-read-more"
+                style="background:var(--green); padding:10px 22px; font-size:15px; margin-top:15px;"
+              >
+                ⬇ تحميل / تصفح الإصدار
+              </a>
+            )}
+          </div>
+        </div>
+
+        <!-- أزرار المشاركة في نهاية الصفحة -->
+        <ShareButtons title={entry.data.title} />
+      </article>
+    </div>
+
+    <Sidebar />
+
+  </main>
+</Layout>
