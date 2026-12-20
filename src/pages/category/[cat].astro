@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import Sidebar from '../../components/Sidebar.astro';
 
 export async function getStaticPaths() {
-  const categories = ['فتاوى', 'نوازل', 'أبحاث', 'قرارات', 'مقالات'];
+  const categories = ['فتاوى', 'نوازل', 'أبحاث', 'قرارات', 'مقالات', 'تدوينة'];
   return categories.map((cat) => ({ params: { cat } }));
 }
 
