@@ -21,7 +21,7 @@ const formatDate = (d: Date) => d.toISOString().split('T')[0];
 
 <aside class="sidebar-column">
 
-  <!-- 1. المقالات (مع اسم الكاتب والصور كاملة بدون قص) -->
+  <!-- 1. المقالات (اسم الكاتب أعلى العنوان + إطار مربع) -->
   <div class="sidebar-widget">
     <div class="widget-header">
       <h3 class="widget-title">المقالات</h3>
@@ -37,17 +37,17 @@ const formatDate = (d: Date) => d.toISOString().split('T')[0];
               <img src={post.data.image || '/images/logo.png'} alt={post.data.title} />
             </div>
           </a>
+          <div class="book-author">{post.data.author}</div>
           <h4 class="book-title">
             <a href={`/articles/${post.slug}`}>{post.data.title}</a>
           </h4>
-          <div class="book-author">{post.data.author}</div>
           <span class="book-date">{formatDate(post.data.date)}</span>
         </div>
       ))}
     </div>
   </div>
 
-  <!-- 2. تدوينة (أخبار عمودية بين المقالات والإصدارات) -->
+  <!-- 2. تدوينة -->
   <div class="sidebar-widget" id="tadwina">
     <div class="widget-header">
       <h3 class="widget-title">تدوينة</h3>
@@ -75,7 +75,7 @@ const formatDate = (d: Date) => d.toISOString().split('T')[0];
     </div>
   </div>
 
-  <!-- 3. إصدارات المنتدى (تفتح صفحة الإصدار للمشاركة والتحميل) -->
+  <!-- 3. إصدارات المنتدى -->
   <div class="sidebar-widget" id="releases">
     <div class="widget-header">
       <h3 class="widget-title">إصدارات المنتدى</h3>
