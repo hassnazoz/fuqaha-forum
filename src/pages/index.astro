@@ -3,13 +3,16 @@ import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Sidebar from '../components/Sidebar.astro';
 
-const allArticles = (await getCollection('articles')).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-);
+const allArticles = (await getCollection('articles')).sort((a, b) => {
+  const diff = b.data.date.valueOf() - a.data.date.valueOf();
+  if (diff !== 0) return diff;
+  return b.slug.localeCompare(a.slug);
+});
 
-const featuredPosts = allArticles.filter((p) => p.data.featured).slice(0, 4);
-const sliderPosts = featuredPosts.length > 0 ? featuredPosts : allArticles.slice(0, 3);
+// السلايدر الرئيسي يعرض أحدث 4 مواضيع تلقائياً (أبحاث، مقالات، تدوينات...)
+const sliderPosts = allArticles.slice(0, 4);
 
+// قسم أبحاث ودراسات والتبويبات
 const researchCategories = ['فتاوى', 'نوازل', 'أبحاث', 'قرارات'];
 const tabs = ['الكل', 'فتاوى', 'نوازل', 'أبحاث', 'قرارات'];
 
