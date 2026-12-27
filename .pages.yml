@@ -19,8 +19,10 @@ content:
         default: هيئة التحرير
         required: true
       - name: date
-        label: تاريخ النشر
+        label: تاريخ ووقت النشر
         type: date
+        options:
+          time: true
         required: true
       - name: category
         label: القسم
@@ -35,7 +37,7 @@ content:
             - مقالات
             - تدوينة
       - name: featured
-        label: عرض في السلايدر الرئيسي؟
+        label: تثبيت إضافي (أحدث المواضيع تظهر تلقائياً في السلايدر)
         type: boolean
         default: false
       - name: image
@@ -59,8 +61,10 @@ content:
         type: string
         required: true
       - name: date
-        label: تاريخ الإصدار
+        label: تاريخ ووقت الإصدار
         type: date
+        options:
+          time: true
         required: true
       - name: cover
         label: صورة الغلاف
@@ -83,8 +87,10 @@ content:
         type: string
         required: true
       - name: date
-        label: التاريخ
+        label: التاريخ والوقت
         type: date
+        options:
+          time: true
         required: true
       - name: thumbnail
         label: صورة مصغرة للفيديو
