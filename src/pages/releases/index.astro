@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Sidebar from '../../components/Sidebar.astro';
+
+const releases = (await getCollection('releases')).sort((a, b) => {
+  const diff = b.data.date.valueOf() - a.data.date.valueOf();
+  if (diff !== 0) return diff;
+  return b.slug.localeCompare(a.slug);
+});
+
+const formatDate = (d: Date) => d.toISOString().split('T')[0];
+---
+
+<Layout title="إصدارات المنتدى - منتدى الفقهاء الليبيين">
+  <main class="container main-grid">
+
+    <div class="content-column">
+      <div class="section-header">
+        <h1 class="section-title">إصدارات المنتدى</h1>
+      </div>
+
+      {releases.length === 0 ? (
+        <p style="color:#666;">لا توجد إصدارات مضافة بعد.</p>
+      ) : (
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:22px;">
+          {releases.map((item) => (
+            <div class="book-card" style="border:1px solid var(--border); padding:12px; border-radius:4px; background:#fff;">
+              <a href={`/releases/${item.slug}`}>
+                <div class="book-cover" style="aspect-ratio: 3 / 4;">
+                  <img src={item.data.cover || '/images/logo.png'} alt={item.data.title} />
+                </div>
+              </a>
+              <h3 class="book-title" style="margin-top:8px;">
+                <a href={`/releases/${item.slug}`}>{item.data.title}</a>
+              </h3>
+              <span class="book-date">{formatDate(item.data.date)}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+
+    <Sidebar />
+
+  </main>
+</Layout>
