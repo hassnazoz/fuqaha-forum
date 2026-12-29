@@ -3,16 +3,20 @@ import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Sidebar from '../../components/Sidebar.astro';
 import ShareButtons from '../../components/ShareButtons.astro';
+import { getSafeSlug, getCategoryUrl } from '../../utils/slug';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles');
-  return articles.map((entry) => ({
-    params: { slug: entry.slug },
-    props: { entry },
-  }));
+  return articles.map((entry) => {
+    const safeSlug = getSafeSlug(entry.slug);
+    return {
+      params: { slug: safeSlug },
+      props: { entry, safeSlug },
+    };
+  });
 }
 
-const { entry } = Astro.props;
+const { entry, safeSlug } = Astro.props;
 const { Content } = await entry.render();
 const formattedDate = entry.data.date.toISOString().split('T')[0];
 ---
@@ -23,7 +27,7 @@ const formattedDate = entry.data.date.toISOString().split('T')[0];
     <div class="content-column">
       <article class="article-single">
         <div class="article-single-header">
-          <a href={`/category/${entry.data.category}`} style="background: var(--gold); color:#fff; padding:3px 12px; border-radius:3px; font-size:12px;">
+          <a href={getCategoryUrl(entry.data.category)} style="background: var(--gold); color:#fff; padding:3px 12px; border-radius:3px; font-size:12px;">
             {entry.data.category}
           </a>
           <h1 class="article-single-title">{entry.data.title}</h1>
@@ -33,7 +37,6 @@ const formattedDate = entry.data.date.toISOString().split('T')[0];
           </div>
         </div>
 
-        <!-- أزرار المشاركة في بداية المقال -->
         <ShareButtons title={entry.data.title} />
 
         {entry.data.image && (
@@ -44,11 +47,9 @@ const formattedDate = entry.data.date.toISOString().split('T')[0];
           <Content />
         </div>
 
-        <!-- أزرار المشاركة في نهاية المقال -->
         <ShareButtons title={entry.data.title} />
 
-        <!-- نظام التعليقات العربي المدمج -->
-        <section class="comments-section" id="commentsBox" data-slug={entry.slug}>
+        <section class="comments-section" id="commentsBox" data-slug={safeSlug}>
           <h3 class="comments-heading">التعليقات والردود</h3>
 
           <form id="commentForm" style="display:flex; flex-direction:column; gap:12px; margin-bottom:25px; background:#f9fafb; padding:18px; border:1px solid #e5e7eb; border-radius:4px;">
