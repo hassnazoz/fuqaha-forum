@@ -10,7 +10,9 @@ const allArticles = (await getCollection('articles')).sort((a, b) => {
   return b.slug.localeCompare(a.slug);
 });
 
-const sliderPosts = allArticles.slice(0, 4);
+// السلايدر يعرض فقط المواضيع المفعّل لها زر "عرض في السلايدر الرئيسي" (الأحدث أولاً)
+const featuredPosts = allArticles.filter((p) => p.data.featured).slice(0, 4);
+const sliderPosts = featuredPosts.length > 0 ? featuredPosts : allArticles.slice(0, 3);
 
 const researchCategories = ['فتاوى', 'نوازل', 'أبحاث', 'قرارات'];
 const tabs = ['الكل', 'فتاوى', 'نوازل', 'أبحاث', 'قرارات'];
@@ -22,7 +24,7 @@ const getPostsForTab = (tab: string) => {
   return allArticles.filter((p) => p.data.category === tab).slice(0, 5);
 };
 
-// اختيار أحدث بحث لعرضه بصورته وجزء كبير من نصه أسفل الصفحة
+// عرض أحدث بحث بصورته وجزء كبير من نصه أسفل الصفحة
 const latestResearch =
   allArticles.find((p) => p.data.category === 'أبحاث') ||
   allArticles.find((p) => researchCategories.includes(p.data.category)) ||
@@ -128,7 +130,6 @@ const formatDate = (d: Date) => d.toISOString().split('T')[0];
         })}
       </section>
 
-      <!-- قسم قراءة في أحدث بحث (يملأ الفراغ أسفل أبحاث ودراسات) -->
       {latestResearch && LatestContent && (
         <section class="latest-spotlight">
           <div class="section-header" style="margin-bottom:14px;">
