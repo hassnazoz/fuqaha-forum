@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Sidebar from '../components/Sidebar.astro';
+import { getSafeSlug } from '../utils/slug';
 
 const allArticles = (await getCollection('articles')).sort((a, b) => {
   const diff = b.data.date.valueOf() - a.data.date.valueOf();
@@ -9,10 +10,8 @@ const allArticles = (await getCollection('articles')).sort((a, b) => {
   return b.slug.localeCompare(a.slug);
 });
 
-// السلايدر الرئيسي يعرض أحدث 4 مواضيع تلقائياً (أبحاث، مقالات، تدوينات...)
 const sliderPosts = allArticles.slice(0, 4);
 
-// قسم أبحاث ودراسات والتبويبات
 const researchCategories = ['فتاوى', 'نوازل', 'أبحاث', 'قرارات'];
 const tabs = ['الكل', 'فتاوى', 'نوازل', 'أبحاث', 'قرارات'];
 
@@ -39,7 +38,7 @@ const formatDate = (d: Date) => d.toISOString().split('T')[0];
               <div class="slide-overlay">
                 <span class="slide-badge">{post.data.category}</span>
                 <h2 class="slide-title">
-                  <a href={`/articles/${post.slug}`}>{post.data.title}</a>
+                  <a href={`/articles/${getSafeSlug(post.slug)}`}>{post.data.title}</a>
                 </h2>
               </div>
             </div>
@@ -76,7 +75,7 @@ const formatDate = (d: Date) => d.toISOString().split('T')[0];
                 <>
                   <article class="featured-article">
                     <div class="featured-img-wrap">
-                      <a href={`/articles/${lead.slug}`}>
+                      <a href={`/articles/${getSafeSlug(lead.slug)}`}>
                         <img src={lead.data.image || '/images/logo.png'} alt={lead.data.title} />
                       </a>
                       <span class="cat-badge">{lead.data.category}</span>
@@ -86,29 +85,32 @@ const formatDate = (d: Date) => d.toISOString().split('T')[0];
                         <span class="author">{lead.data.author}</span>
                         <span>{formatDate(lead.data.date)}</span>
                       </div>
-                      <h3><a href={`/articles/${lead.slug}`}>{lead.data.title}</a></h3>
+                      <h3><a href={`/articles/${getSafeSlug(lead.slug)}`}>{lead.data.title}</a></h3>
                       <p class="featured-excerpt">{lead.data.excerpt || ''}</p>
-                      <a href={`/articles/${lead.slug}`} class="btn-read-more">أكمل القراءة »</a>
+                      <a href={`/articles/${getSafeSlug(lead.slug)}`} class="btn-read-more">أكمل القراءة »</a>
                     </div>
                   </article>
 
                   <div class="articles-subgrid">
-                    {rest.map((item) => (
-                      <article class="mini-article">
-                        <div class="mini-thumb">
-                          <a href={`/articles/${item.slug}`}>
-                            <img src={item.data.image || '/images/logo.png'} alt={item.data.title} />
-                          </a>
-                        </div>
-                        <div class="mini-info">
-                          <div class="article-meta">
-                            <span class="author">{item.data.author}</span>
-                            <span>{formatDate(item.data.date)}</span>
+                    {rest.map((item) => {
+                      const itemUrl = `/articles/${getSafeSlug(item.slug)}`;
+                      return (
+                        <article class="mini-article">
+                          <div class="mini-thumb">
+                            <a href={itemUrl}>
+                              <img src={item.data.image || '/images/logo.png'} alt={item.data.title} />
+                            </a>
                           </div>
-                          <h4><a href={`/articles/${item.slug}`}>{item.data.title}</a></h4>
-                        </div>
-                      </article>
-                    ))}
+                          <div class="mini-info">
+                            <div class="article-meta">
+                              <span class="author">{item.data.author}</span>
+                              <span>{formatDate(item.data.date)}</span>
+                            </div>
+                            <h4><a href={itemUrl}>{item.data.title}</a></h4>
+                          </div>
+                        </article>
+                      );
+                    })}
                   </div>
                 </>
               )}
