@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Sidebar from '../components/Sidebar.astro';
-import { getSafeSlug } from '../utils/slug';
+import { getSafeSlug, getCategoryUrl } from '../utils/slug';
 
 const allArticles = (await getCollection('articles')).sort((a, b) => {
   const diff = b.data.date.valueOf() - a.data.date.valueOf();
@@ -21,6 +21,15 @@ const getPostsForTab = (tab: string) => {
   }
   return allArticles.filter((p) => p.data.category === tab).slice(0, 5);
 };
+
+// اختيار أحدث بحث لعرضه بصورته وجزء كبير من نصه أسفل الصفحة
+const latestResearch =
+  allArticles.find((p) => p.data.category === 'أبحاث') ||
+  allArticles.find((p) => researchCategories.includes(p.data.category)) ||
+  allArticles[0];
+
+const latestRendered = latestResearch ? await latestResearch.render() : null;
+const LatestContent = latestRendered?.Content;
 
 const formatDate = (d: Date) => d.toISOString().split('T')[0];
 ---
@@ -118,6 +127,59 @@ const formatDate = (d: Date) => d.toISOString().split('T')[0];
           );
         })}
       </section>
+
+      <!-- قسم قراءة في أحدث بحث (يملأ الفراغ أسفل أبحاث ودراسات) -->
+      {latestResearch && LatestContent && (
+        <section class="latest-spotlight">
+          <div class="section-header" style="margin-bottom:14px;">
+            <h2 class="section-title">قراءة في أحدث بحث</h2>
+            <a href={getCategoryUrl(latestResearch.data.category)} style="font-size:13px; color:var(--green); font-weight:600;">
+              {latestResearch.data.category}
+            </a>
+          </div>
+
+          <h3 class="spotlight-title">
+            <a href={`/articles/${getSafeSlug(latestResearch.slug)}`}>
+              {latestResearch.data.title}
+            </a>
+          </h3>
+
+          <div class="article-meta">
+            <span class="author">بقلم: {latestResearch.data.author}</span>
+            <span>تاريخ النشر: {formatDate(latestResearch.data.date)}</span>
+          </div>
+
+          {latestResearch.data.image && (
+            <a href={`/articles/${getSafeSlug(latestResearch.slug)}`}>
+              <img
+                src={latestResearch.data.image}
+                alt={latestResearch.data.title}
+                class="spotlight-cover"
+              />
+            </a>
+          )}
+
+          <div class="spotlight-body-wrap">
+            <div class="article-body">
+              <LatestContent />
+            </div>
+            <div class="spotlight-fade"></div>
+          </div>
+
+          <div class="spotlight-footer">
+            <span style="font-size:13px; color:var(--text-muted);">
+              لمتابعة القراءة والمشاركة بالتعليق:
+            </span>
+            <a
+              href={`/articles/${getSafeSlug(latestResearch.slug)}`}
+              class="btn-read-more"
+              style="background:var(--green); padding:9px 20px;"
+            >
+              قراءة البحث كاملاً والتعليق «
+            </a>
+          </div>
+        </section>
+      )}
 
     </div>
 
