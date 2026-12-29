@@ -37,7 +37,7 @@ content:
             - مقالات
             - تدوينة
       - name: featured
-        label: تثبيت إضافي (أحدث المواضيع تظهر تلقائياً في السلايدر)
+        label: عرض في السلايدر الرئيسي؟
         type: boolean
         default: false
       - name: image
