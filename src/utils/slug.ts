@@ -33,3 +33,12 @@ export function getSafeSlug(rawSlug: string): string {
   const code = (hash >>> 0).toString(36);
   return datePrefix ? `${datePrefix}-${code}` : `p-${code}`;
 }
+
+export function getAuthorSlug(authorName: string): string {
+  const clean = (authorName || 'هيئة التحرير').trim();
+  return getSafeSlug(clean);
+}
+
+export function getAuthorUrl(authorName: string): string {
+  return `/author/${getAuthorSlug(authorName)}`;
+}
