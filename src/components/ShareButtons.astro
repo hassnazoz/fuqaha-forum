@@ -1,16 +1,18 @@
 ---
 interface Props {
   title: string;
+  author?: string;
 }
 
-const { title } = Astro.props;
+const { title, author } = Astro.props;
+const shareText = author ? `${title} — بقلم: ${author}` : title;
 const currentUrl = Astro.url.href;
 const encodedUrl = encodeURIComponent(currentUrl);
-const encodedTitle = encodeURIComponent(title);
-const waText = encodeURIComponent(`${title}\n${currentUrl}`);
+const encodedText = encodeURIComponent(shareText);
+const waText = encodeURIComponent(`${shareText}\n${currentUrl}`);
 ---
 
-<div class="share-box" data-share-title={title}>
+<div class="share-box" data-share-text={shareText}>
   <span class="share-label">مشاركة عبر:</span>
 
   <a
@@ -25,7 +27,7 @@ const waText = encodeURIComponent(`${title}\n${currentUrl}`);
   </a>
 
   <a
-    href={`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`}
+    href={`https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`}
     target="_blank"
     rel="noopener noreferrer"
     class="share-btn share-x"
@@ -36,7 +38,7 @@ const waText = encodeURIComponent(`${title}\n${currentUrl}`);
   </a>
 
   <a
-    href={`https://t.me/share/url?url=${encodedUrl}&text=${encodedTitle}`}
+    href={`https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`}
     target="_blank"
     rel="noopener noreferrer"
     class="share-btn share-tg"
@@ -60,11 +62,11 @@ const waText = encodeURIComponent(`${title}\n${currentUrl}`);
 
 <script>
   document.querySelectorAll('.share-box').forEach((box) => {
-    const title = box.getAttribute('data-share-title') || document.title;
+    const text = box.getAttribute('data-share-text') || document.title;
     const url = window.location.href;
     const encUrl = encodeURIComponent(url);
-    const encTitle = encodeURIComponent(title);
-    const waText = encodeURIComponent(`${title}\n${url}`);
+    const encText = encodeURIComponent(text);
+    const waText = encodeURIComponent(`${text}\n${url}`);
 
     const fb = box.querySelector('[data-platform="fb"]') as HTMLAnchorElement | null;
     const x = box.querySelector('[data-platform="x"]') as HTMLAnchorElement | null;
@@ -72,8 +74,8 @@ const waText = encodeURIComponent(`${title}\n${currentUrl}`);
     const wa = box.querySelector('[data-platform="wa"]') as HTMLAnchorElement | null;
 
     if (fb) fb.href = `https://www.facebook.com/sharer/sharer.php?u=${encUrl}`;
-    if (x) x.href = `https://twitter.com/intent/tweet?text=${encTitle}&url=${encUrl}`;
-    if (tg) tg.href = `https://t.me/share/url?url=${encUrl}&text=${encTitle}`;
+    if (x) x.href = `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}`;
+    if (tg) tg.href = `https://t.me/share/url?url=${encUrl}&text=${encText}`;
     if (wa) wa.href = `https://wa.me/?text=${waText}`;
   });
 </script>
