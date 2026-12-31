@@ -39,20 +39,19 @@ img { max-width: 100%; display: block; }
 }
 .header-logo { max-width: 450px; width: 100%; margin: 0 auto; mix-blend-mode: multiply; }
 
-/* القائمة الرئيسية باللون البيج الدافئ */
+/* القائمة الرئيسية باللون الأخضر */
 .main-nav {
-  background: linear-gradient(180deg, #faf6ec 0%, #f2ead7 100%);
+  background: var(--green);
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 2px 8px rgba(36,27,14,0.07);
-  border-top: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(36,27,14,0.1);
   border-bottom: 2px solid var(--gold);
 }
 .nav-list { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; padding: 5px 0; }
 .nav-item { position: relative; }
-.nav-link { display: block; color: var(--text-dark); font-family: var(--font-display); font-size: 18px; padding: 8px 16px; border-radius: 20px; }
-.nav-link:hover { background: var(--gold-gradient); color: var(--text-dark); }
+.nav-link { display: block; color: #fff; font-family: var(--font-display); font-size: 18px; padding: 8px 16px; border-radius: 20px; }
+.nav-link:hover { background: var(--green-dark); color: var(--gold-light); }
 .dropdown { display: none; position: absolute; top: 100%; right: 0; background: #fff; min-width: 190px; box-shadow: 0 4px 12px rgba(0,0,0,0.12); border-top: 3px solid var(--gold); border-radius: 0 0 6px 6px; z-index: 200; }
 .nav-item:hover .dropdown { display: block; }
 .dropdown a { display: block; padding: 10px 15px; font-size: 14px; color: var(--text-dark); border-bottom: 1px solid var(--border); }
