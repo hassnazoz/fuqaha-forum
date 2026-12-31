@@ -4,12 +4,28 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
+  author?: string;
+  isArticle?: boolean;
 }
 
 const {
   title = 'منتدى الفقهاء الليبيين',
   description = 'مؤسسة علمية مستقلة تعنى بالدراسات والبحوث الشرعية',
+  image = '/images/logo.png',
+  author,
+  isArticle = false,
 } = Astro.props;
+
+const siteBase = Astro.site || new URL(Astro.url.origin);
+const rawImage = image || '/images/logo.png';
+const absoluteImage = rawImage.startsWith('http')
+  ? rawImage
+  : new URL(rawImage, siteBase).href;
+
+const shareDescription = author
+  ? `بقلم: ${author}${description ? ' — ' + description : ''}`
+  : description;
 ---
 
 <!DOCTYPE html>
@@ -18,7 +34,23 @@ const {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
-  <meta name="description" content={description} />
+  <meta name="description" content={shareDescription} />
+  {author && <meta name="author" content={author} />}
+
+  <!-- وسوم المشاركة لواتساب وفيسبوك وتليجرام وإكس -->
+  <meta property="og:type" content={isArticle ? 'article' : 'website'} />
+  <meta property="og:site_name" content="منتدى الفقهاء الليبيين" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={shareDescription} />
+  <meta property="og:image" content={absoluteImage} />
+  <meta property="og:url" content={Astro.url.href} />
+  {author && <meta property="article:author" content={author} />}
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={shareDescription} />
+  <meta name="twitter:image" content={absoluteImage} />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
