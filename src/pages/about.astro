@@ -3,17 +3,67 @@ import Layout from '../layouts/Layout.astro';
 import Sidebar from '../components/Sidebar.astro';
 ---
 
-<Layout title="عن المنتدى - منتدى الفقهاء الليبيين">
+<Layout
+  title="عن المنتدى - منتدى الفقهاء الليبيين"
+  description="منتدى الفقهاء الليبيين مؤسسة علمية بحثية مستقلة، تُعنى بتكامل العلوم الشرعية في السياق الليبي والمعاصر."
+>
   <main class="container main-grid">
     <div class="content-column">
-      <div class="article-single">
-        <h1 class="article-single-title">عن منتدى الفقهاء الليبيين</h1>
-        <div class="article-body">
-          <p>منتدى الفقهاء الليبيين مؤسسة علمية مستقلة تعنى بالدراسات والبحوث الشرعية، وتهدف إلى إثراء الساحة العلمية بالأبحاث الرصينة والفتاوى والنوازل المعاصرة.</p>
-          <p>يمكنك تعديل هذا النص لاحقاً بما يناسب التعريف والأهداف والهيئة العلمية للمنتدى.</p>
+      <article class="article-single">
+        <div class="article-single-header">
+          <span style="background: var(--gold-gradient); color: var(--text-dark); font-weight: 700; padding: 3px 12px; border-radius: 20px; font-size: 12px;">
+            التعريف الرسمي
+          </span>
+          <h1 class="article-single-title">عن منتدى الفقهاء الليبيين</h1>
         </div>
-      </div>
+
+        <div class="article-body">
+          <p style="font-size: 17.5px; line-height: 2; color: var(--text-dark);">
+            منتدى الفقهاء الليبيين مؤسسة علمية بحثية مستقلة، تُعنى بتكامل العلوم الشرعية في السياق الليبي والمعاصر، وبناء فضاء علمي يجمع بين علوم الوحي، وعلوم الآلة، والفقه، والحديث، والتفسير، والعقيدة، والأخلاق، ليبني جسور الحوار العلمي الرصين بين الفقهاء والباحثين لخدمة الدين والمجتمع.
+          </p>
+
+          <ul style="list-style: disc; padding-right: 24px; margin: 20px 0 28px; display: flex; flex-direction: column; gap: 14px;">
+            <li>
+              يركز المنتدى على المذهب المالكي خصوصاً، وعلى المذاهب الأخرى عموماً، وينهج في عمله على العلوم الشرعية بوصفها منظومة متكاملة لا تتجزأ؛ فلا ينفصل الفقه عن أصوله، ولا الأصول عن المقاصد، ولا النص عن علوم روايته ودرايته، ولا الحكم عن التزكية والآداب.
+            </li>
+            <li>
+              تقوم هوية المنتدى على النزاهة المؤسسية، وصون البحث العلمي عن الاستقطاب الأيديولوجي، وترسيخ «أدب الاختلاف المنهجي» بوصفه ركيزةً للسلم المجتمعي والتكامل العلمي.
+            </li>
+          </ul>
+
+          <div style="display: flex; flex-direction: column; gap: 16px; margin: 24px 0;">
+            <div style="background: var(--bg-light); border: 1px solid var(--border); border-right: 4px solid var(--green); border-radius: 6px; padding: 18px 20px;">
+              <h2 style="margin: 0 0 8px; font-size: 23px; color: var(--green);">الرؤية</h2>
+              <p style="margin: 0;">
+                أن يكون المنتدى مرجعية بحثية علمية شرعية جامعة في الفضاء الليبي، تُسهم في تكامل العلوم الشرعية، وصناعة بحث علمي رصين يواكب التحوّلات والنوازل المتجددة.
+              </p>
+            </div>
+
+            <div style="background: var(--bg-light); border: 1px solid var(--border); border-right: 4px solid var(--gold); border-radius: 6px; padding: 18px 20px;">
+              <h2 style="margin: 0 0 8px; font-size: 23px; color: var(--gold-dark);">الرسالة</h2>
+              <p style="margin: 0;">
+                إنتاج معرفة شرعية محقَّقة ومقارنة عبر سائر الفروع، وإحياء التراث العلمي الليبي، وتكوين جيل بحثي يجمع بين التخصص الدقيق والقدرة على البحث والاجتهاد المؤسسي.
+              </p>
+            </div>
+
+            <div style="background: var(--bg-light); border: 1px solid var(--border); border-right: 4px solid var(--green); border-radius: 6px; padding: 18px 20px;">
+              <h2 style="margin: 0 0 8px; font-size: 23px; color: var(--green);">القيم الحاكمة</h2>
+              <p style="margin: 0; font-weight: 600; color: var(--text-dark);">
+                الأمانة العلمية، الضبط المنهجي، التكامل المعرفي، الاستقلال المؤسسي.
+              </p>
+            </div>
+          </div>
+
+          <blockquote style="font-style: normal; font-size: 17px; line-height: 2; padding: 20px 24px; margin-top: 26px; border-radius: 6px;">
+            وبهذه الرؤية يضع منتدى الفقهاء الليبيين لنفسه غاية واضحة تجمع بين تحقيق الأصل، وتكامل العلوم، وتنزيل المآل، تحت غاية مفادها:
+            <strong style="display: block; margin-top: 8px; color: var(--green); font-family: var(--font-display); font-size: 25px; text-align: center;">
+              «فقهٌ يؤصّل، واجتهادٌ يجمع»
+            </strong>
+          </blockquote>
+        </div>
+      </article>
     </div>
+
     <Sidebar />
   </main>
 </Layout>
