@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { getSafeSlug } from '../utils/slug';
+import { getSafeSlug, getAuthorUrl } from '../utils/slug';
 
 const sortByDateDesc = (a: any, b: any) => {
   const diff = b.data.date.valueOf() - a.data.date.valueOf();
@@ -39,7 +39,9 @@ const formatDate = (d: Date) => d.toISOString().split('T')[0];
                 <img src={post.data.image || '/images/logo.png'} alt={post.data.title} />
               </div>
             </a>
-            <div class="book-author">{post.data.author}</div>
+            <div class="book-author">
+              <a href={getAuthorUrl(post.data.author)}>{post.data.author}</a>
+            </div>
             <h4 class="book-title">
               <a href={url}>{post.data.title}</a>
             </h4>
@@ -71,7 +73,7 @@ const formatDate = (d: Date) => d.toISOString().split('T')[0];
                 <a href={url}>{post.data.title}</a>
               </h4>
               <div class="tadwina-meta">
-                <span>{post.data.author}</span>
+                <a href={getAuthorUrl(post.data.author)}>{post.data.author}</a>
                 <span>• {formatDate(post.data.date)}</span>
               </div>
             </div>
