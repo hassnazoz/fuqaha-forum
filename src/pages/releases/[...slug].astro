@@ -3,36 +3,45 @@ import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Sidebar from '../../components/Sidebar.astro';
 import ShareButtons from '../../components/ShareButtons.astro';
+import { getSafeSlug } from '../../utils/slug';
 
 export async function getStaticPaths() {
   const releases = await getCollection('releases');
-  return releases.map((entry) => ({
-    params: { slug: entry.slug },
-    props: { entry },
-  }));
+  return releases.map((entry) => {
+    const safeSlug = getSafeSlug(entry.slug);
+    return {
+      params: { slug: safeSlug },
+      props: { entry, safeSlug },
+    };
+  });
 }
 
-const { entry } = Astro.props;
+const { entry, safeSlug } = Astro.props;
 const { Content } = await entry.render();
 const formattedDate = entry.data.date.toISOString().split('T')[0];
 ---
 
-<Layout title={`${entry.data.title} - إصدارات منتدى الفقهاء الليبيين`}>
+<Layout
+  title={`${entry.data.title} - إصدارات منتدى الفقهاء الليبيين`}
+  description="من إصدارات منتدى الفقهاء الليبيين"
+  image={entry.data.cover}
+  isArticle={true}
+>
   <main class="container main-grid">
 
     <div class="content-column">
       <article class="article-single">
         <div class="article-single-header">
-          <span style="background: var(--green); color:#fff; padding:3px 12px; border-radius:3px; font-size:12px;">
+          <span style="background: var(--green); color:#fff; padding:3px 12px; border-radius:20px; font-size:12px;">
             إصدارات المنتدى
           </span>
           <h1 class="article-single-title">{entry.data.title}</h1>
           <div class="article-meta">
             <span>تاريخ الإصدار: {formattedDate}</span>
+            <span class="views-count" id="viewsCount" data-slug={`release-${safeSlug}`}>👁 القراءات: ...</span>
           </div>
         </div>
 
-        <!-- أزرار المشاركة في بداية الصفحة -->
         <ShareButtons title={entry.data.title} />
 
         <div class="release-layout">
@@ -60,7 +69,6 @@ const formattedDate = entry.data.date.toISOString().split('T')[0];
           </div>
         </div>
 
-        <!-- أزرار المشاركة في نهاية الصفحة -->
         <ShareButtons title={entry.data.title} />
       </article>
     </div>
@@ -68,4 +76,29 @@ const formattedDate = entry.data.date.toISOString().split('T')[0];
     <Sidebar />
 
   </main>
+
+  <script>
+    const viewsEl = document.getElementById('viewsCount');
+    const slug = viewsEl?.getAttribute('data-slug') || '';
+    async function updateViews() {
+      if (!viewsEl || !slug) return;
+      try {
+        const key = `viewed_${slug}`;
+        const already = sessionStorage.getItem(key);
+        const res = already
+          ? await fetch(`/api/views?slug=${encodeURIComponent(slug)}`)
+          : await fetch('/api/views', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ slug })
+            });
+        const data = await res.json();
+        if (!already) sessionStorage.setItem(key, '1');
+        viewsEl.textContent = `👁 القراءات: ${data.count ?? 1}`;
+      } catch {
+        viewsEl.textContent = '';
+      }
+    }
+    updateViews();
+  </script>
 </Layout>
