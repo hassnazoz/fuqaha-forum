@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Sidebar from '../../components/Sidebar.astro';
 import ShareButtons from '../../components/ShareButtons.astro';
-import { getSafeSlug, getCategoryUrl } from '../../utils/slug';
+import { getSafeSlug, getCategoryUrl, getAuthorUrl } from '../../utils/slug';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles');
@@ -38,7 +38,7 @@ const formattedDate = entry.data.date.toISOString().split('T')[0];
           </a>
           <h1 class="article-single-title">{entry.data.title}</h1>
           <div class="article-meta">
-            <span class="author">بقلم: {entry.data.author}</span>
+            <a href={getAuthorUrl(entry.data.author)} class="author">بقلم: {entry.data.author}</a>
             <span>تاريخ النشر: {formattedDate}</span>
             <span class="views-count" id="viewsCount">👁 القراءات: ...</span>
           </div>
