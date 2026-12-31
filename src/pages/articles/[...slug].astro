@@ -21,23 +21,30 @@ const { Content } = await entry.render();
 const formattedDate = entry.data.date.toISOString().split('T')[0];
 ---
 
-<Layout title={`${entry.data.title} - منتدى الفقهاء الليبيين`} description={entry.data.excerpt}>
+<Layout
+  title={`${entry.data.title} - منتدى الفقهاء الليبيين`}
+  description={entry.data.excerpt}
+  image={entry.data.image}
+  author={entry.data.author}
+  isArticle={true}
+>
   <main class="container main-grid">
 
     <div class="content-column">
       <article class="article-single">
         <div class="article-single-header">
-          <a href={getCategoryUrl(entry.data.category)} style="background: var(--gold); color:#fff; padding:3px 12px; border-radius:3px; font-size:12px;">
+          <a href={getCategoryUrl(entry.data.category)} style="background: var(--gold-gradient); color:var(--text-dark); font-weight:700; padding:3px 12px; border-radius:20px; font-size:12px;">
             {entry.data.category}
           </a>
           <h1 class="article-single-title">{entry.data.title}</h1>
           <div class="article-meta">
             <span class="author">بقلم: {entry.data.author}</span>
             <span>تاريخ النشر: {formattedDate}</span>
+            <span class="views-count" id="viewsCount">👁 القراءات: ...</span>
           </div>
         </div>
 
-        <ShareButtons title={entry.data.title} />
+        <ShareButtons title={entry.data.title} author={entry.data.author} />
 
         {entry.data.image && (
           <img src={entry.data.image} alt={entry.data.title} class="article-single-cover" />
@@ -47,17 +54,17 @@ const formattedDate = entry.data.date.toISOString().split('T')[0];
           <Content />
         </div>
 
-        <ShareButtons title={entry.data.title} />
+        <ShareButtons title={entry.data.title} author={entry.data.author} />
 
         <section class="comments-section" id="commentsBox" data-slug={safeSlug}>
           <h3 class="comments-heading">التعليقات والردود</h3>
 
-          <form id="commentForm" style="display:flex; flex-direction:column; gap:12px; margin-bottom:25px; background:#f9fafb; padding:18px; border:1px solid #e5e7eb; border-radius:4px;">
+          <form id="commentForm" style="display:flex; flex-direction:column; gap:12px; margin-bottom:25px; background:var(--bg-light); padding:18px; border:1px solid var(--border); border-radius:6px;">
             <input type="text" id="cName" placeholder="الاسم الكامل *" required maxlength="60"
-              style="padding:10px; border:1px solid #d1d5db; border-radius:3px; font-family:inherit; font-size:14px;" />
+              style="padding:10px; border:1px solid var(--border); border-radius:4px; font-family:inherit; font-size:14px;" />
             <textarea id="cBody" rows="4" placeholder="اكتب تعليقك أو ردك هنا... *" required maxlength="2000"
-              style="padding:10px; border:1px solid #d1d5db; border-radius:3px; font-family:inherit; font-size:14px;"></textarea>
-            <button type="submit" class="btn-read-more" style="border:none; cursor:pointer; width:fit-content; font-family:inherit;">
+              style="padding:10px; border:1px solid var(--border); border-radius:4px; font-family:inherit; font-size:14px;"></textarea>
+            <button type="submit" class="btn-read-more" style="cursor:pointer; width:fit-content; font-family:inherit;">
               إرسال التعليق
             </button>
             <p id="cMsg" style="font-size:13px; color:var(--green); display:none;"></p>
@@ -77,9 +84,30 @@ const formattedDate = entry.data.date.toISOString().split('T')[0];
   <script>
     const box = document.getElementById('commentsBox');
     const slug = box?.getAttribute('data-slug') || '';
+    const viewsEl = document.getElementById('viewsCount');
     const listEl = document.getElementById('commentsList');
     const form = document.getElementById('commentForm') as HTMLFormElement | null;
     const msgEl = document.getElementById('cMsg');
+
+    async function updateViews() {
+      if (!viewsEl || !slug) return;
+      try {
+        const key = `viewed_${slug}`;
+        const already = sessionStorage.getItem(key);
+        const res = already
+          ? await fetch(`/api/views?slug=${encodeURIComponent(slug)}`)
+          : await fetch('/api/views', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ slug })
+            });
+        const data = await res.json();
+        if (!already) sessionStorage.setItem(key, '1');
+        viewsEl.textContent = `👁 القراءات: ${data.count ?? 1}`;
+      } catch {
+        viewsEl.textContent = '';
+      }
+    }
 
     async function loadComments() {
       if (!listEl) return;
@@ -98,7 +126,7 @@ const formattedDate = entry.data.date.toISOString().split('T')[0];
 
         data.forEach((c: { name: string; body: string; created_at: string }) => {
           const card = document.createElement('div');
-          card.style.cssText = 'border:1px solid #e5e7eb; padding:14px; border-radius:4px; background:#fff;';
+          card.style.cssText = 'border:1px solid var(--border); padding:14px; border-radius:6px; background:#fff;';
 
           const header = document.createElement('div');
           header.style.cssText = 'display:flex; justify-content:space-between; margin-bottom:6px; font-size:13px;';
@@ -108,7 +136,7 @@ const formattedDate = entry.data.date.toISOString().split('T')[0];
           author.textContent = c.name;
 
           const date = document.createElement('span');
-          date.style.color = '#888';
+          date.style.color = 'var(--text-muted)';
           date.textContent = (c.created_at || '').slice(0, 10);
 
           const body = document.createElement('p');
@@ -144,6 +172,7 @@ const formattedDate = entry.data.date.toISOString().split('T')[0];
       if (res.ok) form.reset();
     });
 
+    updateViews();
     loadComments();
   </script>
 </Layout>
